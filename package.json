@@ -1,0 +1,96 @@
+{
+  "name": "rojo-nexus",
+  "productName": "Rojo Nexus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Realtime multi-developer file and Roblox Studio sync",
+  "author": "Joermy-Studio",
+  "main": "dist/desktop/main/main.js",
+  "license": "MIT",
+  "bin": {
+    "nexus": "dist/cli/main.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && vite build && node dist/tools/build-plugin.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json",
+    "test": "vitest run tests/unit tests/integration tests/security",
+    "test:e2e": "vitest run tests/e2e",
+    "test:stress": "vitest run tests/performance",
+    "dev": "npm run build && electron .",
+    "package": "npm run build && electron-builder --win nsis dir --publish never"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "b4a": "1.9.0",
+    "chokidar": "^4.0.3",
+    "hyperdht": "6.37.0",
+    "ignore": "^7.0.17",
+    "node-diff3": "^4.0.0",
+    "ws": "^8.23.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.85.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "allowScripts": {
+    "electron@38.8.6": true,
+    "esbuild@0.25.12": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "build": {
+    "appId": "dev.rojonexus.app",
+    "productName": "Rojo Nexus",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/**/*.map",
+      "plugin/**/*",
+      "studio-plugin/src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "scripts/colleague-test.ps1",
+        "to": "colleague-test.ps1"
+      },
+      {
+        "from": "scripts/host-test.ps1",
+        "to": "host-test.ps1"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "nsis",
+        "dir"
+      ],
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "RojoNexus.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "RojoNexus-Setup.exe",
+      "shortcutName": "Rojo Nexus"
+    }
+  }
+}
